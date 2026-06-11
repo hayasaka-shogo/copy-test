@@ -15,13 +15,14 @@ const exe = () => {
 
     // Googleドライブに出力
     const {year, menuNo , lKey} = res[0];
-    const googleDrive = new GoogleDrive({
-      dir: `${lKey}運用/${year}/${menuNo}`,
-      fileName: 'templateData.tpl',
-      json
-    });
+
+    const dir = `${lKey}運用/${year}/${menuNo}`;
+    const fileName = 'templateData.tpl';
+
+    const googleDrive = new GoogleDrive({dir, fileName, json});
     googleDrive.export();
-    showDialog("成功", "Googleドライブへのファイル出力が完了しました。");
+
+    showDialog("成功", `Googleドライブへのファイル出力が完了しました。\n「${dir}/${fileName}」を確認してください。`);
   }catch(e) {
     console.error(e);
     showDialog("エラー", e.message);
